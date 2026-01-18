@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <!-- CATEGORY CARD -->
+        <div class="app-card p-4 mb-4">
+            <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-wallet2 fs-1 text-danger"></i>
+                <div>
+                    <h3 class="fw-bold mb-0">{{ category.name }}</h3>
+                    <p class="text-muted mb-0">Chiqim turi tafsiloti</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADD EXPENSE BUTTON -->
+        <div class="mb-3 text-end">
+            <a href="{% url 'add_expense' category.id %}" class="btn btn-danger btn-modern">
+                <i class="bi bi-plus-circle"></i> Chiqim qo‘shish
+            </a>
+        </div>
+
+        <!-- EXPENSE LIST -->
+        <div class="app-card p-4">
+            <h5 class="fw-bold mb-3">Chiqimlar ro‘yxati</h5>
+
+            {% if expenses %}
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sana</th>
+                            <th>Izoh</th>
+                            <th>To‘lov</th>
+                            <th>Summa</th>
+                            <th class="text-end">Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for expense in expenses %}
+                        <tr>
+                            <td>{{ expense.date }}</td>
+                            <td>{{ expense.comment|default:"—" }}</td>
+                            <td>
+                                <span class="badge bg-secondary">
+                                    {{ expense.get_payment_method_display }}
+                                </span>
+                            </td>
+                            <td class="fw-bold text-danger">
+                                {{ expense.amount }}
+                            </td>
+                            <td class="text-end">
+                                <a href="{% url 'update_expense' expense.id %}" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'delete_expense' expense.id %}" class="btn btn-sm btn-danger">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <p class="text-muted text-center mb-0">
+                    Hozircha bu kategoriya uchun chiqim yo‘q
+                </p>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<h4>{{ category.name }}</h4>
+
+<a href="{% url 'add_income' category.id %}" class="btn btn-success mb-3">+ Kirim</a>
+
+<table class="table bg-white shadow">
+    <tr>
+        <th>Sana</th>
+        <th>Summa</th>
+        <th>To‘lov</th>
+        <th></th>
+    </tr>
+    {% for income in incomes %}
+    <tr>
+        <td>{{ income.date }}</td>
+        <td>{{ income.amount }}</td>
+        <td>{{ income.get_payment_method_display }}</td>
+        <td>
+            <a href="{% url 'update_income' income.id %}" class="btn btn-sm btn-warning">✏️</a>
+            <a href="{% url 'delete_income' income.id %}" class="btn btn-sm btn-danger">🗑</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Qo‘shish{% endblock %}
+
+{% block content %}
+<div class="card shadow p-4 col-md-6 mx-auto">
+    <h4>Qo‘shish</h4>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success">Saqlash</button>
+    </form>
+</div>
+{% endblock %}
