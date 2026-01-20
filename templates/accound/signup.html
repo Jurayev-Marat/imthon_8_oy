@@ -1,29 +1,38 @@
 <!DOCTYPE html>
-<html lang="uz">
+{% load i18n %}
+<html lang="{% get_current_language %}">
 <head>
     <meta charset="UTF-8">
-    <title>Ro‘yxatdan o‘tish</title>
+    <title>{% trans "Ro'yxatdan o'tish" %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
 <div class="container d-flex justify-content-center align-items-center min-vh-100">
     <div class="card shadow p-4" style="width: 450px;">
-        <h3 class="text-center mb-3">Ro‘yxatdan o‘tish</h3>
+        <h3 class="text-center mb-3">
+            {% trans "Ro'yxatdan o'tish" %}
+        </h3>
 
         {% for message in messages %}
-            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
         {% endfor %}
 
         <form method="post" enctype="multipart/form-data">
             {% csrf_token %}
             {{ form.as_p }}
 
-            <button class="btn btn-success w-100">Ro‘yxatdan o‘tish</button>
+            <button class="btn btn-success w-100">
+                {% trans "Ro'yxatdan o'tish" %}
+            </button>
         </form>
 
         <div class="text-center mt-3">
-            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'login' %}">
+                {% trans "Login" %}
+            </a>
         </div>
     </div>
 </div>

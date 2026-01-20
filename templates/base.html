@@ -1,324 +1,294 @@
-{% load humanize i18n %}
+{% load static i18n humanize %}
+{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
-    <meta charset="UTF-8">
-    <title>{% block title %}Finance Dashboard{% endblock %}</title>
+<meta charset="UTF-8">
+<title>{% block title %}Finance Dashboard{% endblock %}</title>
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
 
-    <style>
-        :root {
-            --primary: #2563eb;        /* Trust Blue */
-            --primary-light: #eff6ff;
+<style>
+:root{
+    --bg-main:#020617;
+    --bg-card:#0b1220;
+    --border:#1e293b;
+    --primary:#3b82f6;
+    --accent:#38bdf8;
+    --text-main:#e5e7eb;
+    --text-muted:#94a3b8;
+}
+body.light{
+    --bg-main:#f8fafc;
+    --bg-card:#ffffff;
+    --border:#e5e7eb;
+    --text-main:#0f172a;
+    --text-muted:#64748b;
+}
+body{
+    margin:0;
+    min-height:100vh;
+    background:var(--bg-main);
+    font-family:Inter,system-ui,sans-serif;
+    color:var(--text-main);
+}
+.app{display:flex;min-height:100vh}
 
-            --success: #16a34a;
-            --danger: #dc2626;
+/* SIDEBAR */
+.sidebar{
+    width:320px;
+    background:var(--bg-card);
+    border-right:1px solid var(--border);
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:28px;
+}
+.profile img{
+    width:48px;height:48px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--accent);
+}
+.username{font-weight:600}
 
-            --bg-card: #ffffff;
-            --border: #e5e7eb;
+/* MENU */
+.section-title{
+    font-size:12px;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-bottom:10px;
+}
+.menu a{
+    display:flex;
+    gap:10px;
+    padding:10px 14px;
+    border-radius:12px;
+    color:var(--text-main);
+    text-decoration:none;
+}
+.menu a:hover{
+    background:#0f172a;
+    color:var(--accent);
+}
 
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-        }
+/* CONTENT */
+.content{flex:1;padding:32px}
 
-        /* ===== BODY / BACKGROUND ===== */
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-            color: var(--text-main);
+/* CARDS */
+.card-ui{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+}
 
+/* TOTAL BALANCE */
+.total-balance{
+    background:linear-gradient(135deg,#2563eb,#38bdf8);
+    color:#fff;
+    border-radius:18px;
+    padding:18px;
+    text-align:center;
+    margin-bottom:16px;
+}
+.total-balance span{opacity:.9;font-size:14px}
+.total-balance h4{margin:0;font-weight:800}
 
-            background:
-                radial-gradient(
-                    1200px 600px at 10% -10%,
-                    #e0e7ff 0%,
-                    transparent 60%
-                ),
-                radial-gradient(
-                    1000px 500px at 90% 10%,
-                    #dbeafe 0%,
-                    transparent 55%
-                ),
-                linear-gradient(
-                    180deg,
-                    #f8fafc 0%,
-                    #f1f5f9 100%
-                );
-        }
+/* RATE */
+.rate-box{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:12px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#1d4ed8,#38bdf8);
+    color:#fff;
+    font-weight:700;
+}
+.rate-input{
+    width:90px;
+    text-align:center;
+    border:none;
+    border-radius:8px;
+    padding:4px 6px;
+    font-weight:800;
+    outline:none;
+}
 
-        .app {
-            display: flex;
-            min-height: 100vh;
-        }
+/* FORMS */
+.form-control{
+    background:var(--bg-main);
+    border:1px solid var(--border);
+    color:var(--text-main);
+}
+.form-control:focus{
+    background:var(--bg-main);
+    color:var(--text-main);
+    border-color:var(--accent);
+    box-shadow:0 0 0 1px var(--accent);
+}
 
-        /* ===== SIDEBAR ===== */
-        .sidebar {
-            width: 280px;
-            background: var(--bg-card);
-            border-right: 1px solid var(--border);
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .profile {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 28px;
-        }
-
-        .profile img {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--primary-light);
-        }
-
-        .username {
-            font-weight: 600;
-            font-size: 15px;
-        }
-
-        /* ===== MENU ===== */
-        .section-title {
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        .menu {
-            display: grid;
-            gap: 6px;
-        }
-
-        .menu a {
-            padding: 10px 14px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 500;
-            color: var(--text-main);
-            transition: all 0.15s ease;
-        }
-
-        .menu a:hover {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
-
-        /* ===== CONTENT ===== */
-        .content {
-            flex-grow: 1;
-            padding: 32px;
-        }
-
-        /* ===== CARD ===== */
-        .card-ui {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
-        }
-
-        /* ===== FORMS ===== */
-        .form-control,
-        .form-select {
-            border-radius: 10px;
-            border-color: var(--border);
-        }
-
-        .form-control:focus,
-        .form-select:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
-        }
-
-        /* ===== BUTTONS ===== */
-        .btn-primary {
-            background: var(--primary);
-            border-color: var(--primary);
-            border-radius: 10px;
-            font-weight: 600;
-        }
-
-        .btn-success {
-            background: var(--success);
-            border-color: var(--success);
-        }
-
-        .btn-danger {
-            background: var(--danger);
-            border-color: var(--danger);
-        }
-
-        .logout-btn {
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: #ffffff;
-            font-weight: 500;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-    </style>
+/* BUTTONS */
+.btn-primary{
+    background:var(--primary);
+    border:none;
+    border-radius:12px;
+    font-weight:600;
+}
+.logout-btn{
+    background:var(--bg-main);
+    border:1px solid var(--border);
+    border-radius:12px;
+    color:var(--text-main);
+}
+</style>
 </head>
+
 <body>
 
 <div class="app">
 
-    <!-- ===== SIDEBAR ===== -->
-    <aside class="sidebar">
+<!-- SIDEBAR -->
+<aside class="sidebar">
 
-        <div>
+<div>
 
-            <!-- PROFILE -->
-            <div class="profile">
-                {% if request.user.is_authenticated %}
-                    {% if request.user.image %}
-                        <img src="{{ request.user.image.url }}">
-                    {% else %}
-                        <img src="https://via.placeholder.com/46">
-                    {% endif %}
-                    <div>
-                        <div class="username">{{ request.user.username }}</div>
-                        <small class="text-muted">{% trans "Profil" %}</small>
-                    </div>
-                {% else %}
-                    <img src="https://via.placeholder.com/46">
-                    <div class="username">{% trans "Mehmon" %}</div>
-                {% endif %}
-            </div>
+<!-- PROFILE -->
+<div class="profile">
+{% if request.user.is_authenticated and request.user.image %}
+    <img src="{{ request.user.image.url }}">
+{% else %}
+    <img src="{% static 'img/avatar.png' %}">
+{% endif %}
+<div>
+    <div class="username">{{ request.user.username|default:"User" }}</div>
+    <small class="text-muted">{% trans "Profil" %}</small>
+</div>
+</div>
 
-            <!-- NAVIGATION -->
-            <div class="section-title">{% trans "Navigatsiya" %}</div>
-            <nav class="menu mb-4">
-                <a href="{% url 'dashboard' %}">
-                    <i class="bi bi-grid"></i> {% trans "Dashboard" %}
-                </a>
-                <a href="{% url 'category_list' %}">
-                    <i class="bi bi-arrow-down-circle text-success"></i>
-                    {% trans "Kirimlar" %}
-                </a>
-                <a href="{% url 'expense_category_list' %}">
-                    <i class="bi bi-arrow-up-circle text-danger"></i>
-                    {% trans "Chiqimlar" %}
-                </a>
-            </nav>
+<!-- NAV -->
+<div class="section-title">{% trans "Navigatsiya" %}</div>
+<nav class="menu mb-3">
+    <a href="{% url 'dashboard' %}"><i class="bi bi-grid"></i> Dashboard</a>
+    <a href="{% url 'category_list' %}"><i class="bi bi-arrow-down-circle"></i> {% trans "Kirim" %}</a>
+    <a href="{% url 'expense_category_list' %}"><i class="bi bi-arrow-up-circle"></i> {% trans "Chiqim" %}</a>
+</nav>
 
-            <!-- BALANCE -->
-            <div class="section-title">{% trans "Balans" %}</div>
-            <form method="post" action="{% url 'update_balance' %}" class="card-ui">
-                {% csrf_token %}
-                <div class="mb-2">
-                    <label class="form-label">{% trans "Naqd (SUM)" %}</label>
-                    <input type="number" name="cash" class="form-control" value="{{ cash_amount }}">
-                </div>
-                <div class="mb-2">
-                    <label class="form-label">{% trans "Karta (SUM)" %}</label>
-                    <input type="number" name="card" class="form-control" value="{{ card_amount }}">
-                </div>
-                <div class="mb-2">
-                    <label class="form-label">{% trans "Dollar (USD)" %}</label>
-                    <input type="number" name="dollar" class="form-control" value="{{ dollar_amount }}">
-                    <small class="text-muted">
-                        {% trans "Kurs" %}: {{ dollar_to_sum|intcomma }} SUM
-                    </small>
-                </div>
-                <button class="btn btn-primary w-100 mt-2">
-                    {% trans "Saqlash" %}
-                </button>
-            </form>
+<!-- LANGUAGE -->
+<div class="card-ui mb-3">
+    <small class="text-muted">{% trans "Til" %}</small>
+    <form method="post" action="{% url 'set_language' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <select name="language" class="form-control mt-1" onchange="this.form.submit()">
+            <option value="uz" {% if LANGUAGE_CODE == 'uz' %}selected{% endif %}>🇺🇿 O‘zbek</option>
+            <option value="ru" {% if LANGUAGE_CODE == 'ru' %}selected{% endif %}>🇷🇺 Русский</option>
+            <option value="en" {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>🇬🇧 English</option>
+        </select>
+    </form>
+</div>
 
-        </div>
+<!-- THEME -->
+<div class="card-ui mb-3 text-center">
+    <small class="text-muted">{% trans "Ko‘rinish" %}</small>
+    <button type="button" id="themeToggle" class="btn btn-outline-primary w-100 mt-2">
+        🌙 / ☀️
+    </button>
+</div>
 
-        <!-- LOGOUT -->
-        {% if request.user.is_authenticated %}
-        <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button class="logout-btn w-100 py-2">
-                <i class="bi bi-box-arrow-right"></i> {% trans "Chiqish" %}
-            </button>
-        </form>
-        {% endif %}
+<!-- TOTAL BALANCE -->
+<div class="total-balance">
+    <span>{% trans "Total balance" %}</span>
+    <h4 id="totalBalance">{{ total_balance|default:0|intcomma }} so‘m</h4>
+</div>
 
-    </aside>
+<!-- BALANCE FORM -->
+<form method="post" action="{% url 'update_balance' %}" class="card-ui">
+{% csrf_token %}
 
-    <!-- ===== CONTENT ===== -->
-    <main class="content">
-        {% block content %}{% endblock %}
-    </main>
+<label>Naqd (SUM)</label>
+<input type="number" name="cash" id="cashInput" class="form-control mb-2"
+       value="{{ cash_amount|default:0 }}">
+
+<label>Karta (SUM)</label>
+<input type="number" name="card" id="cardInput" class="form-control mb-2"
+       value="{{ card_amount|default:0 }}">
+
+<label>Dollar (USD)</label>
+<input type="number" name="dollar" id="dollarInput" class="form-control mb-2"
+       value="{{ dollar_amount|default:0 }}">
+
+<div class="rate-box mt-2">
+    <span>💱 1 USD</span>
+    <input type="number" id="usdRateInput" class="rate-input"
+           value="{{ dollar_to_sum|default:12000 }}">
+    <span>so‘m</span>
+</div>
+
+<button class="btn btn-primary w-100 mt-3">
+    {% trans "Saqlash" %}
+</button>
+</form>
 
 </div>
+
+<!-- LOGOUT -->
+{% if request.user.is_authenticated %}
+<form method="post" action="{% url 'logout' %}">
+{% csrf_token %}
+<button class="logout-btn w-100 py-2 mt-3">
+<i class="bi bi-box-arrow-right"></i> {% trans "Chiqish" %}
+</button>
+</form>
+{% endif %}
+
+</aside>
+
+<!-- CONTENT -->
+<main class="content">
+{% block content %}{% endblock %}
+</main>
+
+</div>
+
+<!-- JS -->
+<script>
+/* THEME */
+const toggle=document.getElementById("themeToggle");
+function setTheme(t){
+    document.body.classList.toggle("light",t==="light");
+    localStorage.setItem("theme",t);
+}
+toggle.onclick=()=>{
+    const c=localStorage.getItem("theme")||"dark";
+    setTheme(c==="dark"?"light":"dark");
+};
+setTheme(localStorage.getItem("theme")||"dark");
+
+/* TOTAL BALANCE LIVE */
+const cash=document.getElementById("cashInput");
+const card=document.getElementById("cardInput");
+const dollar=document.getElementById("dollarInput");
+const rate=document.getElementById("usdRateInput");
+const total=document.getElementById("totalBalance");
+
+function updateTotal(){
+    total.innerText=
+        ((+cash.value||0)+(+card.value||0)+(+dollar.value||0)*(+rate.value||0))
+        .toLocaleString("uz-UZ")+" so‘m";
+}
+[cash,card,dollar,rate].forEach(e=>e.addEventListener("input",updateTotal));
+</script>
 
 </body>
 </html>
-<!-- MODERN ANALYTICS -->
-<div class="card-ui mb-5">
-    <h5 class="fw-semibold mb-4">{% trans "Kirim / Chiqim tahlili" %}</h5>
-
-    <!-- KIRIM -->
-    <div class="mb-4">
-        <div class="d-flex justify-content-between align-items-center mb-1">
-            <span class="fw-medium text-success">{% trans "Kirim" %}</span>
-            <span class="fw-bold text-success">
-                {{ kirim_sum|intcomma }} so‘m
-            </span>
-        </div>
-        <div class="modern-bar">
-            <div
-                class="modern-bar-fill success"
-                style="width: {{ kirim_percent }}%">
-            </div>
-        </div>
-    </div>
-
-    <!-- CHIQIM -->
-    <div>
-        <div class="d-flex justify-content-between align-items-center mb-1">
-            <span class="fw-medium text-danger">{% trans "Chiqim" %}</span>
-            <span class="fw-bold text-danger">
-                {{ chiqim_sum|intcomma }} so‘m
-            </span>
-        </div>
-        <div class="modern-bar">
-            <div
-                class="modern-bar-fill danger"
-                style="width: {{ chiqim_percent }}%">
-            </div>
-        </div>
-    </div>
-</div>
-.modern-bar {
-    height: 10px;
-    background: #e5e7eb;
-    border-radius: 999px;
-    overflow: hidden;
-}
-
-.modern-bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    transition: width 0.6s ease;
-}
-
-.modern-bar-fill.success {
-    background: linear-gradient(90deg, #22c55e, #16a34a);
-}
-
-.modern-bar-fill.danger {
-    background: linear-gradient(90deg, #f87171, #dc2626);
-}

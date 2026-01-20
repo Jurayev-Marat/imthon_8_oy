@@ -6,7 +6,8 @@ from .models import Income, Expense, Category, ExpenseCategory, UserBalance
 from .forms import IncomeForm, CategoryForm, ExpenseCategoryForm, ExpenseForm
 from datetime import datetime, timedelta
 from decimal import Decimal
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext as _
+
 
 @login_required
 def dashboard(request):
@@ -497,6 +498,4 @@ def dashboard(request):
         "dollar_to_sum": dollar_to_sum,
         "total_balance": total_balance,
     }
-
-
     return render(request, "dashboard.html", context)

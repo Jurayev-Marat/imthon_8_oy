@@ -1,14 +1,18 @@
 {% extends "base.html" %}
-{% block title %}Kategoriya{% endblock %}
+{% load i18n %}
+
+{% block title %}{% trans "Kategoriya" %}{% endblock %}
 
 {% block content %}
 <div class="card shadow p-4 col-md-6 mx-auto">
-    <h4>Kategoriya</h4>
+    <h4>{% trans "Kategoriya" %}</h4>
 
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.as_p }}
-        <button class="btn btn-primary">Saqlash</button>
+        <button class="btn btn-primary">
+            {% trans "Saqlash" %}
+        </button>
     </form>
 </div>
 {% endblock %}

@@ -1,5 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Kategoriya tahrirlash{% endblock %}
+{% load i18n %}
+
+{% block title %}{% trans "Kategoriya tahrirlash" %}{% endblock %}
 {% block page_title %}✏️ {{ category.name }}{% endblock %}
 
 {% block content %}
@@ -7,27 +9,33 @@
   <div class="col-md-6">
 
     <div class="card p-4">
-      <h5 class="fw-bold mb-3">Kategoriyani tahrirlash</h5>
+      <h5 class="fw-bold mb-3">
+        {% trans "Kategoriyani tahrirlash" %}
+      </h5>
 
       <form method="post">
         {% csrf_token %}
 
         <div class="mb-3">
-          <label class="form-label">Kategoriya nomi</label>
+          <label class="form-label">
+            {% trans "Kategoriya nomi" %}
+          </label>
           {{ form.name }}
         </div>
 
         <div class="mb-3">
-          <label class="form-label">Turi</label>
+          <label class="form-label">
+            {% trans "Turi" %}
+          </label>
           {{ form.type }}
         </div>
 
         <button class="btn btn-primary rounded-pill px-4">
-          Saqlash
+          {% trans "Saqlash" %}
         </button>
 
         <a href="{% url 'category_list' %}" class="btn btn-light rounded-pill ms-2">
-          Bekor qilish
+          {% trans "Bekor qilish" %}
         </a>
       </form>
     </div>

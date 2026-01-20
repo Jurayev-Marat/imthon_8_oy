@@ -1,12 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Profil{% endblock %}
+{% load i18n %}
+
+{% block title %}{% trans "Profil" %}{% endblock %}
 
 {% block content %}
-<h3 class="mb-4">👤 Profil</h3>
+<h3 class="mb-4">👤 {% trans "Profil" %}</h3>
 
 {% if messages %}
   {% for message in messages %}
-    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+    </div>
   {% endfor %}
 {% endif %}
 
@@ -14,22 +18,26 @@
 
   <div class="col-md-6">
     <div class="card p-4 shadow-sm">
-      <h5>Profil ma’lumotlari</h5>
+      <h5>{% trans "Profil ma'lumotlari" %}</h5>
       <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{ profile_form.as_p }}
-        <button name="update_profile" class="btn btn-primary">Saqlash</button>
+        <button name="update_profile" class="btn btn-primary">
+            {% trans "Saqlash" %}
+        </button>
       </form>
     </div>
   </div>
 
   <div class="col-md-6">
     <div class="card p-4 shadow-sm">
-      <h5>Parolni o‘zgartirish</h5>
+      <h5>{% trans "Parolni o'zgartirish" %}</h5>
       <form method="post">
         {% csrf_token %}
         {{ password_form.as_p }}
-        <button name="change_password" class="btn btn-warning">O‘zgartirish</button>
+        <button name="change_password" class="btn btn-warning">
+            {% trans "O'zgartirish" %}
+        </button>
       </form>
     </div>
   </div>

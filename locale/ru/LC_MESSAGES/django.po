@@ -1,0 +1,167 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Dashboard"
+msgstr "Панель управления"
+
+msgid "Kirim"
+msgstr "Доход"
+
+msgid "Chiqim"
+msgstr "Расход"
+
+msgid "Kirim kategoriyalari"
+msgstr "Категории доходов"
+
+msgid "Chiqim kategoriyalari"
+msgstr "Категории расходов"
+
+msgid "Qoshish"
+msgstr "Добавить"
+
+msgid "Qo'shish"
+msgstr "Добавить"
+
+
+msgid "Nomi"
+msgstr "Название"
+
+msgid "Jami"
+msgstr "Сумма"
+
+msgid "Korish"
+msgstr "Просмотр"
+
+msgid "Profil"
+msgstr "Профиль"
+
+msgid "Navigatsiya"
+msgstr "Навигация"
+
+msgid "Til"
+msgstr "Язык"
+
+msgid "Korinish"
+msgstr "Вид"
+
+msgid "Total balance"
+msgstr "Общий баланс"
+
+msgid "Saqlash"
+msgstr "Сохранить"
+
+msgid "Chiqish"
+msgstr "Выйти"
+
+msgid "Parolni tiklash"
+msgstr "Восстановление пароля"
+
+msgid "Kod yuborish"
+msgstr "Отправить код"
+
+msgid "Login"
+msgstr "Вход"
+
+msgid "Kirish"
+msgstr "Вход"
+
+msgid "Parolni unutdingizmi?"
+msgstr "Забыли пароль?"
+
+msgid "Royxatdan otish"
+msgstr "Регистрация"
+
+msgid "Profil malumotlari"
+msgstr "Данные профиля"
+
+msgid "Parolni ozgartirish"
+msgstr "Сменить пароль"
+
+msgid "Ozgartirish"
+msgstr "Изменить"
+
+msgid "Profilni yangilash"
+msgstr "Обновить профиль"
+
+msgid "Parolni almashtirish"
+msgstr "Изменить пароль"
+
+msgid "Yangi parol"
+msgstr "Новый пароль"
+
+msgid "Kategoriya"
+msgstr "Категория"
+
+msgid "Chiqim kategoriyasi qoshish"
+msgstr "Добавить категорию расходов"
+
+msgid "Sana"
+msgstr "Дата"
+
+msgid "Summa"
+msgstr "Сумма"
+
+msgid "Tolov"
+msgstr "Оплата"
+
+msgid "Izoh"
+msgstr "Комментарий"
+
+msgid "Amal"
+msgstr "Действие"
+
+msgid "Ochirish"
+msgstr "Удалить"
+
+msgid "Rostdan ham ochirmoqchimisiz?"
+msgstr "Вы уверены, что хотите удалить?"
+
+msgid "Ha, ochirish"
+msgstr "Да, удалить"
+
+msgid "Bekor qilish"
+msgstr "Отмена"
+
+msgid "Chiqim turi tafsiloti"
+msgstr "Детали категории расходов"
+
+msgid "Chiqim qoshish"
+msgstr "Добавить расход"
+
+msgid "Chiqimlar royxati"
+msgstr "Список расходов"
+
+msgid "Hozircha bu kategoriya uchun chiqim yoq"
+msgstr "Для этой категории пока нет расходов"
+
+msgid "Kategoriya tahrirlash"
+msgstr "Редактирование категории"
+
+msgid "Kategoriyani tahrirlash"
+msgstr "Редактировать категорию"
+
+msgid "Kategoriya nomi"
+msgstr "Название категории"
+
+msgid "Turi"
+msgstr "Тип"
+
+msgid "Income"
+msgstr "Доход"
+
+msgid "Expense"
+msgstr "Расход"
+
+msgid "Umumiy balans"
+msgstr "Общий баланс"
+
+msgid "Davrni tanlang"
+msgstr "Выберите период"
+
+msgid "Ko‘rsatish"
+msgstr "Показать"
+
+msgid "Kirim / Chiqim grafigi"
+msgstr "График доходов и расходов"

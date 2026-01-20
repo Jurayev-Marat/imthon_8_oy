@@ -1,17 +1,21 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Chiqim kategoriyasi qo‘shish{% endblock %}
+{% block title %}{% trans "Chiqim kategoriyasi qoshish" %}{% endblock %}
 
 {% block content %}
 <div class="card shadow p-4 col-md-6 mx-auto">
-    <h4 class="mb-3">Chiqim kategoriyasi qo‘shish</h4>
+    <h4 class="mb-3">
+        {% trans "Chiqim kategoriyasi qoshish" %}
+    </h4>
 
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form.as_p }}
 
-        <button class="btn btn-danger">Qo‘shish</button>
+        <button class="btn btn-danger">
+            {% trans "Qoshish" %}
+        </button>
     </form>
 </div>
 {% endblock %}
-

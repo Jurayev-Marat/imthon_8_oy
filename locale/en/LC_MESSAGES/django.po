@@ -1,0 +1,160 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Kirim"
+msgstr "Income"
+
+msgid "Chiqim"
+msgstr "Expense"
+
+msgid "Kirim kategoriyalari"
+msgstr "Income categories"
+
+msgid "Chiqim kategoriyalari"
+msgstr "Expense categories"
+
+msgid "Qoshish"
+msgstr "Add"
+
+msgid "Qo'shish"
+msgstr "Add"
+
+msgid "Nomi"
+msgstr "Name"
+
+msgid "Jami"
+msgstr "Total"
+
+msgid "Korish"
+msgstr "View"
+
+msgid "Profil"
+msgstr "Profile"
+
+msgid "Navigatsiya"
+msgstr "Navigation"
+
+msgid "Til"
+msgstr "Language"
+
+msgid "Korinish"
+msgstr "Theme"
+
+msgid "Total balance"
+msgstr "Total balance"
+
+msgid "Saqlash"
+msgstr "Save"
+
+msgid "Chiqish"
+msgstr "Logout"
+
+msgid "Login"
+msgstr "Login"
+
+msgid "Kirish"
+msgstr "Login"
+
+msgid "Parolni unutdingizmi?"
+msgstr "Forgot password?"
+
+msgid "Royxatdan otish"
+msgstr "Sign up"
+
+msgid "Profil malumotlari"
+msgstr "Profile information"
+
+msgid "Parolni ozgartirish"
+msgstr "Change password"
+
+msgid "Ozgartirish"
+msgstr "Change"
+
+msgid "Profilni yangilash"
+msgstr "Update profile"
+
+msgid "Parolni almashtirish"
+msgstr "Change password"
+
+msgid "Yangi parol"
+msgstr "New password"
+
+msgid "Kategoriya"
+msgstr "Category"
+
+msgid "Chiqim kategoriyasi qoshish"
+msgstr "Add expense category"
+
+msgid "Sana"
+msgstr "Date"
+
+msgid "Summa"
+msgstr "Amount"
+
+msgid "Tolov"
+msgstr "Payment"
+
+msgid "Izoh"
+msgstr "Comment"
+
+msgid "Amal"
+msgstr "Action"
+
+msgid "Ochirish"
+msgstr "Delete"
+
+msgid "Rostdan ham ochirmoqchimisiz?"
+msgstr "Are you sure you want to delete?"
+
+msgid "Ha, ochirish"
+msgstr "Yes, delete"
+
+msgid "Bekor qilish"
+msgstr "Cancel"
+
+msgid "Chiqim turi tafsiloti"
+msgstr "Expense category details"
+
+msgid "Chiqim qoshish"
+msgstr "Add expense"
+
+msgid "Chiqimlar royxati"
+msgstr "Expense list"
+
+msgid "Hozircha bu kategoriya uchun chiqim yoq"
+msgstr "There are no expenses for this category yet"
+
+msgid "Kategoriya tahrirlash"
+msgstr "Edit category"
+
+msgid "Kategoriyani tahrirlash"
+msgstr "Edit category"
+
+msgid "Kategoriya nomi"
+msgstr "Category name"
+
+msgid "Turi"
+msgstr "Type"
+
+msgid "Income"
+msgstr "Income"
+
+msgid "Expense"
+msgstr "Expense"
+
+msgid "Umumiy balans"
+msgstr "Total balance"
+
+msgid "Davrni tanlang"
+msgstr "Select period"
+
+msgid "Ko‘rsatish"
+msgstr "Show"
+
+msgid "Kirim / Chiqim grafigi"
+msgstr "Income / Expense chart"

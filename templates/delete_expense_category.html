@@ -1,5 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Chiqim kategoriyasini o‘chirish{% endblock %}
+{% load i18n %}
+
+{% block title %}{% trans "Chiqim kategoriyasini o'chirish" %}{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center">
@@ -15,18 +17,18 @@
             </h4>
 
             <p class="text-muted">
-                Ushbu chiqim kategoriyasini o‘chirmoqchimisiz?
+                {% trans "Ushbu chiqim kategoriyasini o'chirmoqchimisiz?" %}
                 <br>
-                <strong>Bu amal ortga qaytmaydi.</strong>
+                <strong>{% trans "Bu amal ortga qaytmaydi." %}</strong>
             </p>
 
             <form method="post" class="d-flex justify-content-center gap-2 mt-4">
                 {% csrf_token %}
                 <button type="submit" class="btn btn-danger btn-modern">
-                    <i class="bi bi-trash"></i> O‘chirish
+                    <i class="bi bi-trash"></i> {% trans "O'chirish" %}
                 </button>
                 <a href="{% url 'expense_category_list' %}" class="btn btn-secondary btn-modern">
-                    Bekor qilish
+                    {% trans "Bekor qilish" %}
                 </a>
             </form>
 

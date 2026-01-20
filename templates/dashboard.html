@@ -1,84 +1,167 @@
 {% extends 'base.html' %}
-{% load humanize i18n %}
-{% block title %}{% trans "Dashboard" %}{% endblock %}
+{% load humanize %}
+{% load i18n %}
 
 {% block content %}
 
-<h2 class="fw-bold mb-4">{% trans "Dashboard" %}</h2>
+<h2>{% trans "Dashboard" %}</h2>
 
-<!-- STATS -->
-<div class="row g-4 mb-4">
+<!-- ================= FILTER ================= -->
+<form method="get" class="mb-3 d-flex gap-2 align-items-center flex-wrap">
+    <label>{% trans "Davrni tanlang:" %}</label>
+
+    <select name="period" class="form-select w-auto">
+        <option value="kunlik" {% if period == 'kunlik' %}selected{% endif %}>{% trans "Kunlik" %}</option>
+        <option value="haftalik" {% if period == 'haftalik' %}selected{% endif %}>{% trans "Haftalik" %}</option>
+        <option value="oylik" {% if period == 'oylik' %}selected{% endif %}>{% trans "Oylik" %}</option>
+    </select>
+
+    <label>{% trans "dan:" %}</label>
+    <input type="date" name="start_date" value="{{ start_date }}" class="form-control w-auto">
+
+    <label>{% trans "gacha:" %}</label>
+    <input type="date" name="end_date" value="{{ end_date }}" class="form-control w-auto">
+
+    <button type="submit" class="btn btn-primary btn-sm">
+        {% trans "Ko‘rsatish" %}
+    </button>
+</form>
+
+<!-- ================= STATS ================= -->
+<div class="row mb-4 text-center">
     <div class="col-md-4">
-        <div class="card-ui text-center">
-            <div class="text-muted">{% trans "Kirim" %}</div>
-            <div class="fs-3 fw-bold text-success">
-                {{ kirim_sum|default:0|intcomma }} {% trans "so‘m" %}
-            </div>
+        <div class="card shadow-sm p-3">
+            <h5 class="text-success">{% trans "Kirim" %}</h5>
+            <p class="fs-4 fw-bold text-success">
+                {{ kirim_sum|intcomma }} {% trans "so‘m" %}
+            </p>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card-ui text-center">
-            <div class="text-muted">{% trans "Chiqim" %}</div>
-            <div class="fs-3 fw-bold text-danger">
-                {{ chiqim_sum|default:0|intcomma }} {% trans "so‘m" %}
-            </div>
+        <div class="card shadow-sm p-3">
+            <h5 class="text-danger">{% trans "Chiqim" %}</h5>
+            <p class="fs-4 fw-bold text-danger">
+                {{ chiqim_sum|intcomma }} {% trans "so‘m" %}
+            </p>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card-ui text-center">
-            <div class="text-muted">{% trans "Balans" %}</div>
-            <div class="fs-3 fw-bold text-primary">
-                {{ balance|default:0|intcomma }} {% trans "so‘m" %}
-            </div>
+        <div class="card shadow-sm p-3">
+            <h5 class="text-primary">{% trans "Umumiy balans" %}</h5>
+            <p class="fs-4 fw-bold">
+                {{ balance|intcomma }} {% trans "so‘m" %}
+            </p>
         </div>
     </div>
 </div>
 
-<!-- CHART -->
-<div class="card-ui mb-5 text-center">
-    <h5 class="fw-semibold mb-3">{% trans "Kirim / Chiqim taqsimoti" %}</h5>
-
-    <!-- 👇 ISHONCHLI USUL -->
-    <canvas
-        id="pieChart"
-        width="300"
-        height="300"
-        data-kirim="{{ kirim_sum|default:0 }}"
-        data-chiqim="{{ chiqim_sum|default:0 }}">
-    </canvas>
+<!-- ================= LINE CHART ================= -->
+<div class="card-ui card-dark mb-4">
+    <h5 class="fw-semibold mb-3">
+        {% trans "Kirim / Chiqim grafigi" %}
+    </h5>
+    <canvas id="lineChart" height="120"></canvas>
 </div>
 
-<!-- CHART JS -->
+<!-- ================= INCOME CATEGORIES ================= -->
+<h4>{% trans "Daromad kategoriyalari:" %}</h4>
+<div class="row mb-4">
+    {% for cat in income_categories %}
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card p-2 text-center shadow-sm small-card">
+                {% if cat.icon %}
+                    <img src="{{ cat.icon.url }}" width="120" class="mb-1"><br>
+                {% endif %}
+                <strong>{{ cat.name }}</strong>
+                <p class="text-success mb-0">
+                    {{ cat.sum|intcomma }}
+                </p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- ================= EXPENSE CATEGORIES ================= -->
+<h4>{% trans "Xarajat kategoriyalari:" %}</h4>
+<div class="row mb-4">
+    {% for cat in expense_categories %}
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card p-2 text-center shadow-sm small-card">
+                {% if cat.icon %}
+                    <img src="{{ cat.icon.url }}" width="120" class="mb-1"><br>
+                {% endif %}
+                <strong>{{ cat.name }}</strong>
+                <p class="text-danger mb-0">
+                    {{ cat.sum|intcomma }}
+                </p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<style>
+.small-card {
+    font-size: 0.9rem;
+    padding: 0.5rem !important;
+}
+.card-dark{
+    background:#111827;
+    border:1px solid #1E293B;
+    border-radius:18px;
+}
+</style>
+
+<!-- ================= CHART SCRIPT ================= -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
-    const canvas = document.getElementById("pieChart");
-    if (!canvas) return;
+    const ctx = document.getElementById("lineChart");
 
-    // 👇 HTML dan o‘qib olamiz (100% ishonchli)
-    const kirim = parseFloat(canvas.dataset.kirim) || 0;
-    const chiqim = parseFloat(canvas.dataset.chiqim) || 0;
-
-    new Chart(canvas.getContext("2d"), {
-        type: "doughnut",
+    new Chart(ctx, {
+        type: "line",
         data: {
             labels: ["{% trans 'Kirim' %}", "{% trans 'Chiqim' %}"],
-            datasets: [{
-                data: [kirim, chiqim],
-                backgroundColor: ["#16a34a", "#dc2626"],
-                borderWidth: 0
-            }]
+            datasets: [
+                {
+                    label: "{% trans 'Kirim' %}",
+                    data: [{{ kirim_sum }}, 0],
+                    borderColor: "#10B981",
+                    backgroundColor: "rgba(16,185,129,.25)",
+                    tension: 0.45,
+                    fill: true
+                },
+                {
+                    label: "{% trans 'Chiqim' %}",
+                    data: [0, {{ chiqim_sum }}],
+                    borderColor: "#EF4444",
+                    backgroundColor: "rgba(239,68,68,.25)",
+                    tension: 0.45,
+                    fill: true
+                }
+            ]
         },
         options: {
             responsive: true,
-            cutout: "70%",
             plugins: {
                 legend: {
-                    position: "bottom"
+                    labels: { color: "#E5E7EB" }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: { color: "#9CA3AF" },
+                    grid: { color: "#1E293B" }
+                },
+                y: {
+                    ticks: {
+                        color: "#9CA3AF",
+                        callback: v => v.toLocaleString() + " so‘m"
+                    },
+                    grid: { color: "#1E293B" }
                 }
             }
         }

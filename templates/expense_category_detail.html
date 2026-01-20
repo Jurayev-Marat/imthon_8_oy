@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% load i18n %}
+
 {% block title %}{{ category.name }}{% endblock %}
 
 {% block content %}
@@ -11,7 +13,9 @@
                 <i class="bi bi-wallet2 fs-1 text-danger"></i>
                 <div>
                     <h3 class="fw-bold mb-0">{{ category.name }}</h3>
-                    <p class="text-muted mb-0">Chiqim turi tafsiloti</p>
+                    <p class="text-muted mb-0">
+                        {% trans "Chiqim turi tafsiloti" %}
+                    </p>
                 </div>
             </div>
         </div>
@@ -19,24 +23,27 @@
         <!-- ADD EXPENSE BUTTON -->
         <div class="mb-3 text-end">
             <a href="{% url 'add_expense' category.id %}" class="btn btn-danger btn-modern">
-                <i class="bi bi-plus-circle"></i> Chiqim qo‘shish
+                <i class="bi bi-plus-circle"></i>
+                {% trans "Chiqim qo'shish" %}
             </a>
         </div>
 
         <!-- EXPENSE LIST -->
         <div class="app-card p-4">
-            <h5 class="fw-bold mb-3">Chiqimlar ro‘yxati</h5>
+            <h5 class="fw-bold mb-3">
+                {% trans "Chiqimlar ro'yxati" %}
+            </h5>
 
             {% if expenses %}
             <div class="table-responsive">
                 <table class="table align-middle">
                     <thead class="table-light">
                         <tr>
-                            <th>Sana</th>
-                            <th>Izoh</th>
-                            <th>To‘lov</th>
-                            <th>Summa</th>
-                            <th class="text-end">Amal</th>
+                            <th>{% trans "Sana" %}</th>
+                            <th>{% trans "Izoh" %}</th>
+                            <th>{% trans "To'lov" %}</th>
+                            <th>{% trans "Summa" %}</th>
+                            <th class="text-end">{% trans "Amal" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -67,7 +74,7 @@
             </div>
             {% else %}
                 <p class="text-muted text-center mb-0">
-                    Hozircha bu kategoriya uchun chiqim yo‘q
+                    {% trans "Hozircha bu kategoriya uchun chiqim yo'q" %}
                 </p>
             {% endif %}
         </div>
